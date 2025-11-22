@@ -1,0 +1,43 @@
+﻿@page
+@model Server.Pages.Panel.Users.UpdateModel
+
+@{
+    var pageTitle =
+        $"{Resources.DataDictionary.UpdateOf} {Resources.DataDictionary.User}";
+
+    ViewData[Constants.ViewDataKeyName.PageTitle] = pageTitle;
+}
+
+
+<form method="post">
+
+    <section-form>
+
+        <fieldset>
+
+            <section-form-header>
+                @(pageTitle)
+            </section-form-header>
+
+            <partial name="PartialViews/_DisplayPageMessages" />
+
+            <input hidden asp-for="UpdateViewModel.Id" />
+
+            <ub-full-input asp-for="UpdateViewModel.Username" />
+
+            <ub-full-input asp-for="UpdateViewModel.Password" />
+
+            <ub-full-input asp-for="UpdateViewModel.Mobile" />
+
+            <ub-full-checkbox asp-for="UpdateViewModel.IsActive" />
+
+        </fieldset>
+
+        <section-form-buttons>
+            <button-save />
+            <button-reset />
+        </section-form-buttons>
+
+    </section-form>
+
+</form>
